@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TitaniumRent - Rental Alat Berat Profesional</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            yellow: '#FACC15', // Kuning Konstruksi
+                            dark: '#0F172A',   // Biru Malam
+                            gray: '#334155',
+                            light: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #FACC15;
+            border-radius: 4px;
+        }
+
+        .fade-enter {
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.6));
+        }
+
+        /* Active Nav Link Style */
+        .nav-link.active {
+            color: #FACC15;
+            font-weight: 700;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: #FACC15;
+            margin-top: 4px;
+        }
+
+        /* Image Placeholder Background */
+        .img-bg {
+            background-color: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Navbar (Fixed) -->
+    <nav class="fixed w-full z-50 bg-brand-dark shadow-lg border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2 group">
+                    <div
+                        class="w-10 h-10 bg-brand-yellow rounded flex items-center justify-center text-brand-dark font-bold text-xl group-hover:rotate-12 transition">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-white">Titanium<span
+                            class="text-brand-yellow">Rent</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home"
+                        class="nav-link text-gray-300 hover:text-brand-yellow transition font-medium py-2">Beranda</a>
+                    <a href="#about"
+                        class="nav-link text-gray-300 hover:text-brand-yellow transition font-medium py-2">Tentang
+                        Kami</a>
+                    <a href="#catalog"
+                        class="nav-link text-gray-300 hover:text-brand-yellow transition font-medium py-2">Katalog
+                        Unit</a>
+                    <a href="#services"
+                        class="nav-link text-gray-300 hover:text-brand-yellow transition font-medium py-2">Layanan
+                        Sewa</a>
+                    <a href="#contact"
+                        class="bg-brand-yellow text-brand-dark px-6 py-2 rounded-full font-bold hover:bg-yellow-400 transition transform hover:scale-105 shadow-lg shadow-yellow-500/30">
+                        Hubungi Kami
+                    </a>
+                </div>
+
+                <!-- Mobile Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-brand-yellow focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-t border-gray-800 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home"
+                    class="block px-3 py-3 text-base font-medium text-white hover:bg-gray-800 rounded border-l-4 border-transparent hover:border-brand-yellow">Beranda</a>
+                <a href="#about"
+                    class="block px-3 py-3 text-base font-medium text-white hover:bg-gray-800 rounded border-l-4 border-transparent hover:border-brand-yellow">Tentang
+                    Kami</a>
+                <a href="#catalog"
+                    class="block px-3 py-3 text-base font-medium text-white hover:bg-gray-800 rounded border-l-4 border-transparent hover:border-brand-yellow">Katalog
+                    Unit</a>
+                <a href="#services"
+                    class="block px-3 py-3 text-base font-medium text-white hover:bg-gray-800 rounded border-l-4 border-transparent hover:border-brand-yellow">Layanan
+                    Sewa</a>
+                <a href="#contact"
+                    class="block px-3 py-3 text-base font-bold text-brand-yellow hover:bg-gray-800 rounded">Hubungi
+                    Kami</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container (Dynamic Routing) -->
+    <main class="flex-grow pt-20">
+
+        <!-- PAGE: HOME -->
+        <div id="page-home" class="page-content hidden fade-enter">
+            <!-- Hero Section -->
+            <section class="relative h-[90vh] flex items-center bg-brand-dark">
+                <div class="absolute inset-0 z-0">
+                    <img src="assets/images/hero-bg.png" alt="Construction Site"
+                        class="w-full h-full object-cover opacity-80">
+                    <div class="hero-overlay absolute inset-0"></div>
+                </div>
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="md:w-3/4">
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-yellow/20 backdrop-blur-md border border-brand-yellow/30 text-brand-yellow mb-6">
+                            <span class="w-2 h-2 rounded-full bg-brand-yellow animate-pulse"></span>
+                            <span class="text-sm font-bold uppercase tracking-wider">Mitra Konstruksi Terpercaya
+                                #1</span>
+                        </div>
+                        <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-6">
+                            Solusi Alat Berat <br>
+                            Untuk <span class="text-brand-yellow">Proyek Ambisius</span>
+                        </h1>
+                        <p class="text-xl text-gray-300 mb-10 leading-relaxed max-w-2xl">
+                            Kami menyediakan armada alat berat modern dengan performa tinggi untuk memastikan proyek
+                            Anda selesai tepat waktu, efisien, dan aman.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#catalog"
+                                class="px-8 py-4 bg-brand-yellow text-brand-dark font-bold rounded-lg hover:bg-yellow-400 transition shadow-lg shadow-yellow-500/40 text-center">
+                                Lihat Unit Tersedia
+                            </a>
+                            <a href="#services"
+                                class="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-brand-dark transition text-center">
+                                Layanan & Harga
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trusted By / Stats -->
+            <section class="bg-brand-dark py-12 border-t border-gray-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center mb-10">
+                        <div class="p-4 border-r border-gray-800 last:border-0">
+                            <div class="text-4xl font-bold text-brand-yellow mb-2">500+</div>
+                            <div class="text-gray-400 text-sm uppercase tracking-wide">Unit Ready</div>
+                        </div>
+                        <div class="p-4 border-r border-gray-800 last:border-0">
+                            <div class="text-4xl font-bold text-brand-yellow mb-2">1200+</div>
+                            <div class="text-gray-400 text-sm uppercase tracking-wide">Proyek Selesai</div>
+                        </div>
+                        <div class="p-4 border-r border-gray-800 last:border-0">
+                            <div class="text-4xl font-bold text-brand-yellow mb-2">15</div>
+                            <div class="text-gray-400 text-sm uppercase tracking-wide">Tahun Pengalaman</div>
+                        </div>
+                        <div class="p-4">
+                            <div class="text-4xl font-bold text-brand-yellow mb-2">24/7</div>
+                            <div class="text-gray-400 text-sm uppercase tracking-wide">Support</div>
+                        </div>
+                    </div>
+                    <p class="text-center text-gray-600 text-xs font-semibold uppercase tracking-widest mb-6">Partner
+                        Terpercaya BUMN & Swasta</p>
+                    <div
+                        class="flex flex-wrap justify-center gap-12 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                        <span class="text-2xl font-bold text-white flex items-center gap-2"><i
+                                class="fa-solid fa-building"></i> WIKA</span>
+                        <span class="text-2xl font-bold text-white flex items-center gap-2"><i
+                                class="fa-solid fa-city"></i> ADHI</span>
+                        <span class="text-2xl font-bold text-white flex items-center gap-2"><i
+                                class="fa-solid fa-trowel-bricks"></i> WASKITA</span>
+                        <span class="text-2xl font-bold text-white flex items-center gap-2"><i
+                                class="fa-solid fa-helmet-safety"></i> PP</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feature / Keunggulan (NEW SECTION) -->
+            <section class="py-20 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-brand-yellow font-bold text-sm uppercase tracking-wider mb-2">Kenapa
+                            TitaniumRent?</h2>
+                        <h3 class="text-3xl md:text-4xl font-extrabold text-brand-dark">Standar Baru Rental Alat Berat
+                        </h3>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Feature 1 -->
+                        <div
+                            class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 relative overflow-hidden group">
+                            <div
+                                class="absolute top-0 right-0 w-24 h-24 bg-brand-yellow/10 rounded-bl-full -mr-4 -mt-4 transition group-hover:bg-brand-yellow/20">
+                            </div>
+                            <div
+                                class="w-14 h-14 bg-brand-dark rounded-xl flex items-center justify-center text-brand-yellow mb-6 text-2xl shadow-lg shadow-brand-dark/20">
+                                <i class="fa-solid fa-stopwatch"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-brand-dark mb-3">Mobilisasi Cepat</h4>
+                            <p class="text-gray-600 leading-relaxed">
+                                Armada towing lowbed & self-loader kami siap mengantar unit ke lokasi proyek dalam
+                                hitungan jam untuk area Jabodetabek.
+                            </p>
+                        </div>
+                        <!-- Feature 2 -->
+                        <div
+                            class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 relative overflow-hidden group">
+                            <div
+                                class="absolute top-0 right-0 w-24 h-24 bg-brand-yellow/10 rounded-bl-full -mr-4 -mt-4 transition group-hover:bg-brand-yellow/20">
+                            </div>
+                            <div
+                                class="w-14 h-14 bg-brand-dark rounded-xl flex items-center justify-center text-brand-yellow mb-6 text-2xl shadow-lg shadow-brand-dark/20">
+                                <i class="fa-solid fa-certificate"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-brand-dark mb-3">Unit < 5 Tahun</h4>
+                                    <p class="text-gray-600 leading-relaxed">
+                                        Kami meremajakan armada secara rutin. Unit baru menjamin efisiensi bahan bakar
+                                        dan produktivitas kerja yang lebih tinggi.
+                                    </p>
+                        </div>
+                        <!-- Feature 3 -->
+                        <div
+                            class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 relative overflow-hidden group">
+                            <div
+                                class="absolute top-0 right-0 w-24 h-24 bg-brand-yellow/10 rounded-bl-full -mr-4 -mt-4 transition group-hover:bg-brand-yellow/20">
+                            </div>
+                            <div
+                                class="w-14 h-14 bg-brand-dark rounded-xl flex items-center justify-center text-brand-yellow mb-6 text-2xl shadow-lg shadow-brand-dark/20">
+                                <i class="fa-solid fa-headset"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-brand-dark mb-3">Mekanik 24/7</h4>
+                            <p class="text-gray-600 leading-relaxed">
+                                Kendala di lapangan? Tim mekanik mobile kami siap meluncur kapanpun untuk memastikan
+                                *downtime* seminimal mungkin.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Categories Preview -->
+            <section class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-end mb-10">
+                        <div>
+                            <h2 class="text-brand-yellow font-bold text-sm uppercase tracking-wider mb-2">Katalog
+                                Populer</h2>
+                            <h3 class="text-3xl font-extrabold text-brand-dark">Pilihan Armada Utama</h3>
+                        </div>
+                        <a href="#catalog"
+                            class="hidden md:flex items-center gap-2 text-brand-dark font-bold hover:text-brand-yellow transition">
+                            Lihat Semua Katalog <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div onclick="window.location.hash='catalog'"
+                            class="cursor-pointer group relative rounded-2xl overflow-hidden h-80 shadow-lg img-bg">
+                            <img src="assets/images/cat-excavator.png"
+                                class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex items-end p-8">
+                                <div>
+                                    <h4 class="text-2xl font-bold text-white mb-1">Excavator</h4>
+                                    <p class="text-gray-300 text-sm mb-4">Mulai 20 Ton - 40 Ton</p>
+                                    <span class="text-brand-yellow text-sm font-bold flex items-center gap-2">Sewa
+                                        Sekarang <i class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div onclick="window.location.hash='catalog'"
+                            class="cursor-pointer group relative rounded-2xl overflow-hidden h-80 shadow-lg img-bg">
+                            <img src="assets/images/cat-crane.png"
+                                class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex items-end p-8">
+                                <div>
+                                    <h4 class="text-2xl font-bold text-white mb-1">Mobile Crane</h4>
+                                    <p class="text-gray-300 text-sm mb-4">Kapasitas s/d 100 Ton</p>
+                                    <span class="text-brand-yellow text-sm font-bold flex items-center gap-2">Sewa
+                                        Sekarang <i class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div onclick="window.location.hash='catalog'"
+                            class="cursor-pointer group relative rounded-2xl overflow-hidden h-80 shadow-lg img-bg">
+                            <img src="assets/images/cat-dozer.png"
+                                class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex items-end p-8">
+                                <div>
+                                    <h4 class="text-2xl font-bold text-white mb-1">Bulldozer</h4>
+                                    <p class="text-gray-300 text-sm mb-4">D6R, D85, D375</p>
+                                    <span class="text-brand-yellow text-sm font-bold flex items-center gap-2">Sewa
+                                        Sekarang <i class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Project Gallery (NEW SECTION) -->
+            <section class="py-20 bg-brand-dark relative overflow-hidden">
+                <!-- Background decoration -->
+                <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10 pointer-events-none">
+                    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-brand-yellow blur-3xl"></div>
+                    <div class="absolute top-1/2 right-0 w-64 h-64 rounded-full bg-blue-600 blur-3xl"></div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="text-center mb-12">
+                        <h2 class="text-brand-yellow font-bold text-sm uppercase tracking-wider mb-2">Portfolio Kami
+                        </h2>
+                        <h3 class="text-3xl font-extrabold text-white">Proyek Terbaru</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="relative group overflow-hidden rounded-xl h-64 img-bg">
+                            <img src="assets/images/portfolio-1.png"
+                                class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-center p-4">
+                                <div>
+                                    <h5 class="text-white font-bold text-lg">Pembangunan Tol Trans Jawa</h5>
+                                    <p class="text-brand-yellow text-sm">Cut & Fill (12 Unit)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative group overflow-hidden rounded-xl h-64 img-bg">
+                            <img src="assets/images/portfolio-2.png"
+                                class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-center p-4">
+                                <div>
+                                    <h5 class="text-white font-bold text-lg">Konstruksi Bandara Kertajati</h5>
+                                    <p class="text-brand-yellow text-sm">Crane & Lifting (5 Unit)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative group overflow-hidden rounded-xl h-64 img-bg">
+                            <img src="assets/images/portfolio-3.png"
+                                class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-center p-4">
+                                <div>
+                                    <h5 class="text-white font-bold text-lg">Reklamasi Pantai Utara</h5>
+                                    <p class="text-brand-yellow text-sm">Vibro & Dozer (8 Unit)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative group overflow-hidden rounded-xl h-64 img-bg">
+                            <img src="assets/images/portfolio-4.png"
+                                class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-center p-4">
+                                <div>
+                                    <h5 class="text-white font-bold text-lg">Mining Site Kalimantan</h5>
+                                    <p class="text-brand-yellow text-sm">Heavy Excavator (20 Unit)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials (NEW SECTION) -->
+            <section class="py-20 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-brand-yellow font-bold text-sm uppercase tracking-wider mb-2">Testimoni</h2>
+                        <h3 class="text-3xl font-extrabold text-brand-dark">Apa Kata Mereka?</h3>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-white p-8 rounded-xl shadow-md border border-gray-100 relative">
+                            <i class="fa-solid fa-quote-right absolute top-6 right-6 text-4xl text-gray-100"></i>
+                            <div class="flex items-center gap-4 mb-4">
+                                <img src="assets/images/avatar-1.png"
+                                    class="w-12 h-12 rounded-full object-cover img-bg">
+                                <div>
+                                    <h5 class="font-bold text-brand-dark">Budi Santoso</h5>
+                                    <p class="text-xs text-gray-500">Project Manager, PT WIKA Gedung</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm italic">"Pelayanan luar biasa. Unit excavator PC200 yang
+                                dikirim dalam kondisi prima, operatornya juga sangat skillfull. Proyek kami selesai
+                                lebih cepat dari jadwal."</p>
+                            <div class="mt-4 flex text-brand-yellow text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="bg-white p-8 rounded-xl shadow-md border border-gray-100 relative">
+                            <i class="fa-solid fa-quote-right absolute top-6 right-6 text-4xl text-gray-100"></i>
+                            <div class="flex items-center gap-4 mb-4">
+                                <img src="assets/images/avatar-2.png"
+                                    class="w-12 h-12 rounded-full object-cover img-bg">
+                                <div>
+                                    <h5 class="font-bold text-brand-dark">Siti Aminah</h5>
+                                    <p class="text-xs text-gray-500">Owner, CV Maju Jaya Kontruksi</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm italic">"Sangat terbantu dengan skema sewa fleksibelnya.
+                                Admin responnya cepat, teknisi juga standby. Recommended untuk kontraktor menengah."</p>
+                            <div class="mt-4 flex text-brand-yellow text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="bg-white p-8 rounded-xl shadow-md border border-gray-100 relative">
+                            <i class="fa-solid fa-quote-right absolute top-6 right-6 text-4xl text-gray-100"></i>
+                            <div class="flex items-center gap-4 mb-4">
+                                <img src="assets/images/avatar-3.png"
+                                    class="w-12 h-12 rounded-full object-cover img-bg">
+                                <div>
+                                    <h5 class="font-bold text-brand-dark">Rahmad Hidayat</h5>
+                                    <p class="text-xs text-gray-500">Site Engineer, PT Adhi Karya</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm italic">"Ketersediaan unit Dozer D6R-nya menyelamatkan
+                                timeline proyek kami saat unit lama breakdown. Proses administrasi sangat mudah."</p>
+                            <div class="mt-4 flex text-brand-yellow text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section (NEW SECTION) -->
+            <section class="py-20 bg-brand-yellow">
+                <div class="max-w-4xl mx-auto px-4 text-center">
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-brand-dark mb-6">Siap Memulai Proyek Anda?</h2>
+                    <p class="text-lg text-brand-dark/80 mb-8 font-medium">Jangan biarkan proyek terhambat karena
+                        masalah alat. Konsultasikan kebutuhan Anda sekarang dan dapatkan penawaran spesial.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="window.location.hash='contact'"
+                            class="px-8 py-4 bg-brand-dark text-white font-bold rounded-xl hover:bg-gray-800 transition shadow-xl transform hover:-translate-y-1">
+                            Hubungi Kami Sekarang
+                        </button>
+                        <button onclick="window.location.hash='catalog'"
+                            class="px-8 py-4 bg-white text-brand-dark font-bold rounded-xl hover:bg-gray-100 transition shadow-xl transform hover:-translate-y-1">
+                            Lihat Katalog Unit
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: ABOUT -->
+        <div id="page-about" class="page-content hidden fade-enter">
+            <div class="bg-brand-dark text-white py-20">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Tentang Titanium<span
+                            class="text-brand-yellow">Rent</span></h1>
+                    <p class="text-xl text-gray-400 max-w-2xl mx-auto">Dedikasi kami untuk pembangunan infrastruktur
+                        Indonesia melalui penyediaan alat berat yang handal dan berkualitas.</p>
+                </div>
+            </div>
+
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="w-12 h-1 bg-brand-yellow"></span>
+                                <span class="font-bold text-brand-dark uppercase tracking-widest">Profil
+                                    Perusahaan</span>
+                            </div>
+                            <h2 class="text-3xl font-bold text-brand-dark mb-6">Pengalaman Lebih Dari 15 Tahun</h2>
+                            <p class="text-gray-600 leading-relaxed mb-6">
+                                Didirikan pada tahun 2008, TitaniumRent telah berkembang menjadi salah satu penyedia
+                                jasa rental alat berat terbesar di Jawa Barat. Kami memahami bahwa dalam dunia
+                                konstruksi, waktu adalah uang. Oleh karena itu, kami menjamin ketersediaan unit dan
+                                kecepatan mobilisasi.
+                            </p>
+                            <p class="text-gray-600 leading-relaxed">
+                                Kami bukan sekadar vendor, melainkan mitra strategis yang membantu Anda merencanakan
+                                efisiensi biaya operasional proyek melalui pemilihan unit yang tepat guna.
+                            </p>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -inset-4 bg-brand-yellow rounded-2xl transform rotate-3 opacity-20">
+                            </div>
+                            <img src="assets/images/about-us.png" class="relative rounded-2xl shadow-xl w-full img-bg">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-16 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-white p-8 rounded-xl shadow-sm border-t-4 border-brand-yellow">
+                            <div
+                                class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 mb-4 text-xl">
+                                <i class="fa-solid fa-bullseye"></i></div>
+                            <h3 class="text-xl font-bold mb-3">Visi Kami</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Menjadi perusahaan rental alat berat
+                                terdepan di Indonesia yang mengutamakan keselamatan, efisiensi, dan kepuasan pelanggan.
+                            </p>
+                        </div>
+                        <div class="bg-white p-8 rounded-xl shadow-sm border-t-4 border-brand-yellow">
+                            <div
+                                class="w-12 h-12 bg-green-50 rounded-full flex items-center justify-center text-green-600 mb-4 text-xl">
+                                <i class="fa-solid fa-list-check"></i></div>
+                            <h3 class="text-xl font-bold mb-3">Misi Kami</h3>
+                            <ul class="text-gray-600 text-sm space-y-2 list-disc list-inside">
+                                <li>Menyediakan unit muda (< 5 tahun).</li>
+                                <li>Maintenance berkala sesuai standar pabrik.</li>
+                                <li>Operator bersertifikat SIO & K3.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-8 rounded-xl shadow-sm border-t-4 border-brand-yellow">
+                            <div
+                                class="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center text-red-600 mb-4 text-xl">
+                                <i class="fa-solid fa-shield-halved"></i></div>
+                            <h3 class="text-xl font-bold mb-3">Standar K3</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Kami menerapkan 'Zero Accident Policy'
+                                dengan memastikan setiap unit dilengkapi APAR, SILO, dan fitur keselamatan standar
+                                tambang.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: CATALOG -->
+        <div id="page-catalog" class="page-content hidden fade-enter">
+            <div class="bg-brand-dark text-white py-16">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h1 class="text-3xl md:text-4xl font-extrabold mb-2">Katalog Alat Berat</h1>
+                    <p class="text-gray-400">Pilih armada yang sesuai dengan kebutuhan teknis lapangan Anda.</p>
+                </div>
+            </div>
+
+            <section class="py-12 bg-slate-100 min-h-screen">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Filters -->
+                    <div class="bg-white p-4 rounded-xl shadow-sm mb-8 flex flex-wrap gap-3 items-center">
+                        <span class="text-sm font-bold text-gray-700 mr-2"><i class="fa-solid fa-filter"></i>
+                            Filter:</span>
+                        <button onclick="filterCatalog('all')"
+                            class="filter-btn active px-4 py-2 rounded-lg bg-gray-100 hover:bg-brand-yellow hover:text-brand-dark text-gray-600 text-sm font-semibold transition">Semua</button>
+                        <button onclick="filterCatalog('excavator')"
+                            class="filter-btn px-4 py-2 rounded-lg bg-gray-100 hover:bg-brand-yellow hover:text-brand-dark text-gray-600 text-sm font-semibold transition">Excavator</button>
+                        <button onclick="filterCatalog('dozer')"
+                            class="filter-btn px-4 py-2 rounded-lg bg-gray-100 hover:bg-brand-yellow hover:text-brand-dark text-gray-600 text-sm font-semibold transition">Bulldozer</button>
+                        <button onclick="filterCatalog('crane')"
+                            class="filter-btn px-4 py-2 rounded-lg bg-gray-100 hover:bg-brand-yellow hover:text-brand-dark text-gray-600 text-sm font-semibold transition">Crane</button>
+                    </div>
+
+                    <!-- Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="full-catalog-grid">
+                        <!-- Catalog items injected via JS for consistency or hardcoded below -->
+
+                        <!-- Item 1 -->
+                        <div
+                            class="catalog-card excavator bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition group">
+                            <div class="relative h-56 overflow-hidden img-bg">
+                                <img src="assets/images/item-pc200.png" alt="Excavator"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <span
+                                    class="absolute top-3 right-3 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">Ready</span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="text-lg font-bold text-brand-dark">Komatsu PC200-8</h3>
+                                <p class="text-xs text-gray-500 mb-4">Standard Excavator</p>
+                                <div class="grid grid-cols-2 gap-y-2 text-sm text-gray-600 mb-4">
+                                    <div class="flex items-center gap-2"><i
+                                            class="fa-solid fa-weight-hanging text-brand-yellow"></i> 20 Ton</div>
+                                    <div class="flex items-center gap-2"><i
+                                            class="fa-solid fa-ruler-vertical text-brand-yellow"></i> 0.93 m³</div>
+                                </div>
+                                <div class="flex justify-between items-center border-t pt-4">
+                                    <div class="text-brand-dark font-bold">Rp 180.000<span
+                                            class="text-xs font-normal text-gray-500">/Jam</span></div>
+                                    <button onclick="openOrderModal('Komatsu PC200-8')"
+                                        class="text-brand-yellow hover:text-yellow-600 font-bold text-sm">Sewa <i
+                                            class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div
+                            class="catalog-card dozer bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition group">
+                            <div class="relative h-56 overflow-hidden img-bg">
+                                <img src="assets/images/item-d6r.png" alt="Bulldozer"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <span
+                                    class="absolute top-3 right-3 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">Ready</span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="text-lg font-bold text-brand-dark">Caterpillar D6R</h3>
+                                <p class="text-xs text-gray-500 mb-4">Bulldozer</p>
+                                <div class="grid grid-cols-2 gap-y-2 text-sm text-gray-600 mb-4">
+                                    <div class="flex items-center gap-2"><i
+                                            class="fa-solid fa-weight-hanging text-brand-yellow"></i> 18 Ton</div>
+                                    <div class="flex items-center gap-2"><i
+                                            class="fa-solid fa-layer-group text-brand-yellow"></i> Semi-U Blade</div>
+                                </div>
+                                <div class="flex justify-between items-center border-t pt-4">
+                                    <div class="text-brand-dark font-bold">Rp 350.000<span
+                                            class="text-xs font-normal text-gray-500">/Jam</span></div>
+                                    <button onclick="openOrderModal('Caterpillar D6R')"
+                                        class="text-brand-yellow hover:text-yellow-600 font-bold text-sm">Sewa <i
+                                            class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div
+                            class="catalog-card crane bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition group">
+                            <div class="relative h-56 overflow-hidden img-bg">
+                                <img src="assets/images/item-kato.png" alt="Crane"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <span
+                                    class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Booked</span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="text-lg font-bold text-brand-dark">Kato 25 Ton</h3>
+                                <p class="text-xs text-gray-500 mb-4">Rough Terrain Crane</p>
+                                <div class="grid grid-cols-2 gap-y-2 text-sm text-gray-600 mb-4">
+                                    <div class="flex items-center gap-2"><i
+                                            class="fa-solid fa-weight-hanging text-brand-yellow"></i> 25 Ton</div>
+                                    <div class="flex items-center gap-2"><i
+                                            class="fa-solid fa-arrows-up-to-line text-brand-yellow"></i> 30m Boom</div>
+                                </div>
+                                <div class="flex justify-between items-center border-t pt-4">
+                                    <div class="text-brand-dark font-bold">Call Us<span
+                                            class="text-xs font-normal text-gray-500">/Shift</span></div>
+                                    <button class="text-gray-400 font-bold text-sm cursor-not-allowed">Full
+                                        Booked</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div
+                            class="catalog-card excavator bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition group">
+                            <div class="relative h-56 overflow-hidden img-bg">
+                                <img src="assets/images/item-sk50.png" alt="Mini Excavator"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <span
+                                    class="absolute top-3 right-3 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">Ready</span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="text-lg font-bold text-brand-dark">Kobelco SK50</h3>
+                                <p class="text-xs text-gray-500 mb-4">Mini Excavator</p>
+                                <div class="grid grid-cols-2 gap-y-2 text-sm text-gray-600 mb-4">
+                                    <div class="flex items-center gap-2"><i
+                                            class="fa-solid fa-weight-hanging text-brand-yellow"></i> 5 Ton</div>
+                                    <div class="flex items-center gap-2"><i
+                                            class="fa-solid fa-ruler-vertical text-brand-yellow"></i> 0.22 m³</div>
+                                </div>
+                                <div class="flex justify-between items-center border-t pt-4">
+                                    <div class="text-brand-dark font-bold">Rp 135.000<span
+                                            class="text-xs font-normal text-gray-500">/Jam</span></div>
+                                    <button onclick="openOrderModal('Kobelco SK50')"
+                                        class="text-brand-yellow hover:text-yellow-600 font-bold text-sm">Sewa <i
+                                            class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: SERVICES (Layanan Sewa) -->
+        <div id="page-services" class="page-content hidden fade-enter">
+            <div class="bg-brand-dark text-white py-16">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <h1 class="text-3xl md:text-4xl font-extrabold mb-4">Layanan & Skema Sewa</h1>
+                    <p class="text-gray-400">Fleksibilitas penuh untuk mendukung efisiensi budget proyek Anda.</p>
+                </div>
+            </div>
+
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid md:grid-cols-3 gap-8 mb-16">
+                        <!-- Rental Harian -->
+                        <div
+                            class="border border-gray-200 rounded-2xl p-8 hover:border-brand-yellow transition duration-300 relative overflow-hidden">
+                            <div
+                                class="absolute top-0 right-0 bg-gray-100 px-4 py-1 rounded-bl-lg text-xs font-bold text-gray-500">
+                                Short Term</div>
+                            <h3 class="text-2xl font-bold text-brand-dark mb-4">Sewa Harian / Jam</h3>
+                            <p class="text-gray-600 text-sm mb-6">Cocok untuk pekerjaan jangka pendek, pemadatan lahan
+                                kecil, atau loading material insidentil.</p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center gap-2 text-sm text-gray-700"><i
+                                        class="fa-solid fa-check text-brand-yellow"></i> Min. Cas 50 Jam</li>
+                                <li class="flex items-center gap-2 text-sm text-gray-700"><i
+                                        class="fa-solid fa-check text-brand-yellow"></i> Termasuk Operator</li>
+                                <li class="flex items-center gap-2 text-sm text-gray-700"><i
+                                        class="fa-solid fa-check text-brand-yellow"></i> BBM by User</li>
+                            </ul>
+                            <button onclick="window.location.hash='contact'"
+                                class="w-full py-3 border-2 border-brand-dark text-brand-dark font-bold rounded-lg hover:bg-brand-dark hover:text-white transition">Hubungi
+                                Sales</button>
+                        </div>
+
+                        <!-- Rental Bulanan -->
+                        <div
+                            class="border-2 border-brand-yellow rounded-2xl p-8 transform md:-translate-y-4 shadow-xl bg-white relative">
+                            <div class="absolute top-0 center w-full text-center -mt-3">
+                                <span
+                                    class="bg-brand-yellow text-brand-dark px-4 py-1 rounded-full text-xs font-bold uppercase">Paling
+                                    Populer</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-brand-dark mb-4">Sewa Bulanan (All-in)</h3>
+                            <p class="text-gray-600 text-sm mb-6">Solusi hemat untuk proyek menengah. Harga tetap,
+                                performa maksimal.</p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center gap-2 text-sm text-gray-700"><i
+                                        class="fa-solid fa-check text-brand-yellow"></i> Cas 200 Jam / Bulan</li>
+                                <li class="flex items-center gap-2 text-sm text-gray-700"><i
+                                        class="fa-solid fa-check text-brand-yellow"></i> Free Maintenance Rutin</li>
+                                <li class="flex items-center gap-2 text-sm text-gray-700"><i
+                                        class="fa-solid fa-check text-brand-yellow"></i> Operator + Mekanik Standby</li>
+                                <li class="flex items-center gap-2 text-sm text-gray-700"><i
+                                        class="fa-solid fa-check text-brand-yellow"></i> Laporan Kerja Harian</li>
+                            </ul>
+                            <button onclick="window.location.hash='contact'"
+                                class="w-full py-3 bg-brand-yellow text-brand-dark font-bold rounded-lg hover:bg-yellow-400 transition shadow-lg">Minta
+                                Penawaran</button>
+                        </div>
+
+                        <!-- Proyek / Kontrak -->
+                        <div
+                            class="border border-gray-200 rounded-2xl p-8 hover:border-brand-yellow transition duration-300">
+                            <div
+                                class="absolute top-0 right-0 bg-gray-100 px-4 py-1 rounded-bl-lg text-xs font-bold text-gray-500">
+                                Long Term</div>
+                            <h3 class="text-2xl font-bold text-brand-dark mb-4">Kontrak Proyek</h3>
+                            <p class="text-gray-600 text-sm mb-6">Paket full-fleet untuk Cut & Fill, Mining, atau
+                                pembangunan infrastruktur skala besar.</p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center gap-2 text-sm text-gray-700"><i
+                                        class="fa-solid fa-check text-brand-yellow"></i> Armada Custom (Baru/Bekas)</li>
+                                <li class="flex items-center gap-2 text-sm text-gray-700"><i
+                                        class="fa-solid fa-check text-brand-yellow"></i> On-site Workshop</li>
+                                <li class="flex items-center gap-2 text-sm text-gray-700"><i
+                                        class="fa-solid fa-check text-brand-yellow"></i> Konsultasi Teknis Gratis</li>
+                            </ul>
+                            <button onclick="window.location.hash='contact'"
+                                class="w-full py-3 border-2 border-brand-dark text-brand-dark font-bold rounded-lg hover:bg-brand-dark hover:text-white transition">Hubungi
+                                Sales</button>
+                        </div>
+                    </div>
+
+                    <!-- Additional Services -->
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-slate-50 p-6 rounded-lg flex gap-4">
+                            <div class="text-4xl text-brand-yellow"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark text-lg mb-2">Jasa Mobilisasi (Towing)</h4>
+                                <p class="text-sm text-gray-600">Kami menyediakan layanan pengantaran dan penjemputan
+                                    alat berat (Self-loader & Lowbed) ke seluruh area Jawa & Sumatera.</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-6 rounded-lg flex gap-4">
+                            <div class="text-4xl text-brand-yellow"><i class="fa-solid fa-wrench"></i></div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark text-lg mb-2">Service & Sparepart</h4>
+                                <p class="text-sm text-gray-600">Dukungan mekanik 24/7 dan ketersediaan suku cadang
+                                    fast-moving untuk meminimalisir breakdown time.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: CONTACT -->
+        <div id="page-contact" class="page-content hidden fade-enter">
+            <div class="bg-brand-dark text-white py-16">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <h1 class="text-3xl md:text-4xl font-extrabold mb-4">Hubungi Kami</h1>
+                    <p class="text-gray-400">Siap melayani konsultasi kebutuhan alat berat Anda 24/7.</p>
+                </div>
+            </div>
+
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <!-- Info -->
+                        <div>
+                            <h2 class="text-2xl font-bold text-brand-dark mb-6">Kantor Pusat</h2>
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-brand-yellow/20 rounded-lg flex items-center justify-center text-brand-dark">
+                                        <i class="fa-solid fa-map-location-dot"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900">Alamat</h4>
+                                        <p class="text-gray-600">Kawasan Industri Jababeka II,<br>Jl. Industri Selatan
+                                            Blok JJ No. 4,<br>Cikarang, Bekasi 17530</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-brand-yellow/20 rounded-lg flex items-center justify-center text-brand-dark">
+                                        <i class="fa-solid fa-phone"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900">Telepon / WhatsApp</h4>
+                                        <p class="text-gray-600 font-mono text-lg">+62 21 8990 1234 (Office)</p>
+                                        <p class="text-gray-600 font-mono text-lg">+62 812 3456 7890 (Hotline)</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-brand-yellow/20 rounded-lg flex items-center justify-center text-brand-dark">
+                                        <i class="fa-solid fa-envelope"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900">Email</h4>
+                                        <p class="text-gray-600">sales@titaniumrent.co.id</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Map Placeholder -->
+                            <div
+                                class="mt-8 bg-gray-200 w-full h-64 rounded-xl flex items-center justify-center relative overflow-hidden img-bg">
+                                <img src="assets/images/map-placeholder.png"
+                                    class="w-full h-full object-cover opacity-50">
+                                <div class="absolute bg-white px-4 py-2 rounded shadow font-bold text-gray-800"><i
+                                        class="fa-solid fa-map-pin text-red-500"></i> Lokasi Maps</div>
+                            </div>
+                        </div>
+
+                        <!-- Form -->
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                            <h2 class="text-2xl font-bold text-brand-dark mb-6">Kirim Pesan</h2>
+                            <form
+                                onsubmit="event.preventDefault(); alert('Pesan terkirim! Tim kami akan menghubungi Anda.')">
+                                <div class="space-y-4">
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Nama
+                                                Depan</label>
+                                            <input type="text"
+                                                class="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand-yellow focus:border-transparent outline-none transition">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Nama
+                                                Belakang</label>
+                                            <input type="text"
+                                                class="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand-yellow focus:border-transparent outline-none transition">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Email /
+                                            WhatsApp</label>
+                                        <input type="text"
+                                            class="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand-yellow focus:border-transparent outline-none transition">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Kebutuhan
+                                            Sewa</label>
+                                        <select
+                                            class="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand-yellow focus:border-transparent outline-none transition">
+                                            <option>Rental Harian</option>
+                                            <option>Rental Bulanan</option>
+                                            <option>Kontrak Proyek</option>
+                                            <option>Lainnya</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Pesan</label>
+                                        <textarea rows="4"
+                                            class="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand-yellow focus:border-transparent outline-none transition"></textarea>
+                                    </div>
+                                    <button type="submit"
+                                        class="w-full bg-brand-dark text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition">Kirim
+                                        Pesan</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-white pt-16 pb-8 border-t border-gray-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="#home" class="flex items-center gap-2 mb-4">
+                        <div
+                            class="w-8 h-8 bg-brand-yellow rounded flex items-center justify-center text-brand-dark font-bold text-sm">
+                            <i class="fa-solid fa-helmet-safety"></i>
+                        </div>
+                        <span class="font-bold text-xl tracking-tight text-white">Titanium<span
+                                class="text-brand-yellow">Rent</span></span>
+                    </a>
+                    <p class="text-gray-400 text-sm max-w-sm">Partner solusi alat berat terintegrasi untuk konstruksi,
+                        pertambangan, dan industri. Melayani seluruh Indonesia dengan standar keselamatan tertinggi.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-brand-yellow">Menu</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#home" class="hover:text-white">Beranda</a></li>
+                        <li><a href="#about" class="hover:text-white">Tentang Kami</a></li>
+                        <li><a href="#catalog" class="hover:text-white">Katalog</a></li>
+                        <li><a href="#services" class="hover:text-white">Layanan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-brand-yellow">Legal</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="hover:text-white">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="hover:text-white">Karir</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                &copy; 2024 Titanium Heavy Equipment. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="fixed inset-0 z-[100] hidden" aria-labelledby="modal-title" role="dialog"
+        aria-modal="true">
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity" onclick="closeOrderModal()"></div>
+        <div class="flex items-center justify-center min-h-screen px-4">
+            <div
+                class="bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:max-w-lg sm:w-full z-[101]">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4" id="modal-title">
+                        Sewa Unit: <span id="modal-unit-name" class="font-bold text-brand-dark"></span>
+                    </h3>
+                    <form class="space-y-4">
+                        <input type="text" class="block w-full border border-gray-300 rounded-md p-2 text-sm"
+                            placeholder="Nama Anda">
+                        <input type="tel" class="block w-full border border-gray-300 rounded-md p-2 text-sm"
+                            placeholder="Nomor WhatsApp">
+                        <input type="text" class="block w-full border border-gray-300 rounded-md p-2 text-sm"
+                            placeholder="Lokasi Proyek">
+                        <button type="button"
+                            class="w-full rounded-md border border-transparent shadow-sm px-4 py-2 bg-brand-yellow text-base font-bold text-brand-dark hover:bg-yellow-400"
+                            onclick="closeOrderModal(); alert('Permintaan terkirim!')">
+                            Kirim Permintaan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ROUTER LOGIC (SPA Navigation)
+        function handleRoute() {
+            // Get hash without '#' or default to 'home'
+            const hash = window.location.hash.slice(1) || 'home';
+
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.add('hidden'));
+
+            // Show active page
+            const activePage = document.getElementById('page-' + hash);
+            if (activePage) {
+                activePage.classList.remove('hidden');
+                // Scroll to top instantly
+                window.scrollTo(0, 0);
+            } else {
+                // Fallback to home if 404
+                document.getElementById('page-home').classList.remove('hidden');
+            }
+
+            // Update Navbar Active State
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href').slice(1);
+                if (href === hash) {
+                    link.classList.add('active');
+                    link.classList.add('text-brand-yellow');
+                    link.classList.remove('text-gray-300');
+                } else {
+                    link.classList.remove('active');
+                    link.classList.remove('text-brand-yellow');
+                    link.classList.add('text-gray-300');
+                }
+            });
+
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // Listen for hash changes and initial load
+        window.addEventListener('hashchange', handleRoute);
+        window.addEventListener('load', handleRoute);
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Catalog Filter Logic
+        function filterCatalog(category) {
+            const cards = document.querySelectorAll('.catalog-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Style buttons
+            buttons.forEach(btn => {
+                if (btn.innerText.toLowerCase().includes(category) || (category === 'all' && btn.innerText === 'Semua')) {
+                    btn.classList.add('bg-brand-yellow', 'text-brand-dark');
+                    btn.classList.remove('bg-gray-100', 'text-gray-600');
+                } else {
+                    btn.classList.remove('bg-brand-yellow', 'text-brand-dark');
+                    btn.classList.add('bg-gray-100', 'text-gray-600');
+                }
+            });
+
+            // Filter cards
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.parentElement.classList.remove('hidden'); // Ensure grid display logic works if wrapped
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Modal Logic
+        function openOrderModal(name) {
+            document.getElementById('modal-unit-name').innerText = name;
+            document.getElementById('orderModal').classList.remove('hidden');
+        }
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.add('hidden');
+        }
+    </script>
+</body>
+
+</html>
